@@ -126,11 +126,11 @@
   }
   .brand-logo img{width:100%;height:100%;border-radius:50%;object-fit:cover}
   .brand-name{font-family:var(--font-display);font-size:20px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
-  .brand-sub{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted-2);margin-top:2px}
-  .nav-links{display:flex;align-items:center;gap:30px;list-style:none}
+  .brand-sub{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted-2);margin-top:2px;white-space:nowrap}
+  .nav-links{display:flex;align-items:center;gap:clamp(14px,2vw,28px);list-style:none}
   .nav-links a{
-    font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
-    padding:6px 0;position:relative;transition:color .2s;
+    font-size:clamp(11px,1vw,13px);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+    padding:6px 0;position:relative;transition:color .2s;white-space:nowrap;
   }
   .nav-links a::after{
     content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
@@ -503,6 +503,52 @@
   @media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
   @media(max-width:560px){.footer-grid{grid-template-columns:1fr}}
 
+  /* ---------- testimonials ---------- */
+  .reviews{background:linear-gradient(180deg,var(--bg-2) 0%, var(--bg) 55%, var(--bg-2) 100%);border-top:1px solid var(--line-soft)}
+  .reviews-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;align-items:start}
+  .review-list{display:flex;flex-direction:column;gap:22px}
+  .review-main{
+    position:relative;border:1px solid var(--line-soft);border-radius:var(--radius);
+    background:linear-gradient(165deg,var(--panel) 0%, #14100c 100%);
+    padding:clamp(24px,3.4vw,40px);overflow:hidden;
+  }
+  .review-main::before{
+    content:"«";position:absolute;top:6px;right:26px;font-family:var(--font-display);
+    font-size:150px;line-height:1;color:rgba(224,180,110,.09);pointer-events:none;
+  }
+  .review-head{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+  .review-avatar{
+    width:76px;height:76px;border-radius:50%;flex:none;overflow:hidden;
+    border:1px solid rgba(224,180,110,.5);box-shadow:0 0 0 5px rgba(224,180,110,.08);
+  }
+  .review-avatar img{width:100%;height:100%;object-fit:cover}
+  .review-name{font-family:var(--font-display);font-size:22px;line-height:1.2}
+  .review-meta{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2);margin-top:5px}
+  .review-stars{display:flex;gap:4px;color:var(--gold);margin-top:7px}
+  .review-text{font-size:15px;color:#cdbfa9;line-height:1.75}
+  .review-text p{margin-bottom:14px}
+  .review-text p:last-child{margin-bottom:0}
+  .review-text .heart{color:#d97b5f}
+  .review-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line-soft)}
+  .review-tags .tag{color:var(--gold-soft);border-color:rgba(224,180,110,.22)}
+  .review-side{display:flex;flex-direction:column;gap:22px;position:sticky;top:104px}
+  .review-cta{
+    border:1px solid var(--line-soft);border-radius:var(--radius);padding:clamp(22px,2.6vw,30px);
+    background:radial-gradient(120% 120% at 100% 0%, rgba(122,38,32,.16), transparent 55%), rgba(26,20,15,.55);
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .review-cta h3{font-size:21px;line-height:1.3}
+  .review-cta p{font-size:13px;color:var(--muted)}
+  .placeholder-card{
+    border:1px dashed rgba(224,180,110,.22);border-radius:var(--radius);
+    padding:clamp(20px,2.6vw,28px);background:rgba(20,16,12,.4);
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .placeholder-card .ph-title{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);font-weight:700}
+  .placeholder-card .ph-line{height:1px;background:linear-gradient(90deg,var(--line-soft),transparent)}
+  .placeholder-card p{font-size:13px;color:var(--muted-2);line-height:1.6}
+  @media(max-width:960px){.reviews-grid{grid-template-columns:1fr}}
+
   /* ---------- booking / forms ---------- */
   .booking{background:var(--bg-2);border-top:1px solid var(--line-soft)}
   .booking-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start}
@@ -598,6 +644,7 @@
         <li><a href="#calendar">Декабрь</a></li>
         <li><a href="#booking">Запись</a></li>
         <li><a href="#guides">Проводники</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
         <li><a href="#channel">Канал</a></li>
       </ul>
     </nav>
@@ -619,7 +666,8 @@
   <a href="#calendar">События декабря <small>03</small></a>
   <a href="#booking">Онлайн-запись <small>04</small></a>
   <a href="#guides">Проводники <small>05</small></a>
-  <a href="#channel">Канал <small>06</small></a>
+  <a href="#reviews">Отзывы <small>06</small></a>
+  <a href="#channel">Канал <small>07</small></a>
   <a class="btn btn-gold" href="https://t.me/SilaRodaSila" target="_blank" rel="noopener">Присоединиться к каналу</a>
 </nav>
 
@@ -1098,6 +1146,143 @@
   </div>
 </section>
 
+<!-- ======= REVIEWS ======= -->
+<section class="section reviews" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker reveal">Отзывы</span>
+      <h2 class="h2 reveal d1">Истории тех,<br>кто уже с нами</h2>
+      <p class="lede reveal d2">Каждая история — это чья-то новая реальность.
+      Вот две из них — обе начались с ретрита в Арамашево.</p>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-list">
+      <article class="review-main reveal">
+        <div class="review-head">
+          <div class="review-avatar"><img src="__RISHA__" alt="Риша Кашапова"></div>
+          <div>
+            <div class="review-name">Риша Кашапова</div>
+            <div class="review-meta">с нами с конца 2023 года</div>
+            <div class="review-stars" aria-label="5 из 5">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="review-text">
+          <p>Я познакомилась с Асей и Андреем в конце 2023 года, и тогда было ощущение,
+          будто мы уже давно знакомы) такая вот атмосфера рядом с ними — принятия и тепла.</p>
+          <p>В декабре я ездила на ретрит в Арамашево, для меня это был новый, интересный опыт.
+          Основной мой запрос был на беременность и успешные роды, тк уже много лет
+          за мной тянулся диагноз бесплодие, несколько ЭКО, потери беременностей.</p>
+          <p>И вот в 2023 я тоже много всего делала, включая работу с остеопатом и с головой)) —
+          и на ретрите мне ещё в раскладе выпала карта с ребёнком. Я так удивилась, думая,
+          что как же оно может получиться... А потом я в феврале 2024 ещё ездила на 10-дневную
+          випассану, и там мне пришёл образ для рисунка — темнокожая беременная женщина.
+          Я тоже удивилась, но дома нарисовала.</p>
+          <p>А в начале марта узнала, что беременна. Причём всё случилось самостоятельно.
+          Какое-то чудо)) <span class="heart">✨</span> и мне кажется, что именно поле Аси и Андрея
+          тогда дало этот нужный толчок <span class="heart">❤</span>
+          и вот нашему сыну уже 2 года исполнилось в 2026))</p>
+          <p>Ещё я бывала на практике в шаманской юрте, много раз заказывала расклады на Таро,
+          бывала на банной практике, играла в Лилу, с удовольствием хожу на душевные завтраки.
+          Возможно, что-то ещё упустила)</p>
+          <p>По моим ощущениям, однажды познакомившись и прикоснувшись к этой доверительной
+          атмосфере рядом с Асей и Андреем, уже не хочется расставаться))</p>
+          <p>Загадываю, чтоб получилось попасть ещё на один (или более) ретрит) возможно,
+          получится всей семьёй съездить))</p>
+          <p>Благодарю Вселенную, что дала возможность случиться такому знакомству) благодарю
+          Асю и Андрея за тепло и душевность! Пусть у вас всё складывается наилучшим образом
+          в ваших делах <span class="heart">❤❤❤</span></p>
+        </div>
+        <div class="review-tags">
+          <span class="tag">Ретрит в Арамашево</span>
+          <span class="tag">Шаманская юрта</span>
+          <span class="tag">Таро</span>
+          <span class="tag">Банная практика</span>
+          <span class="tag">Лила</span>
+          <span class="tag">Завтраки</span>
+        </div>
+      </article>
+
+      <article class="review-main reveal">
+        <div class="review-head">
+          <div class="review-avatar"><img src="__KRISTINA__" alt="Кристина Попова"></div>
+          <div>
+            <div class="review-name">Кристина Попова</div>
+            <div class="review-meta">ретрит в Арамашево · декабрь 2023</div>
+            <div class="review-stars" aria-label="5 из 5">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="review-text">
+          <p>В декабре 2023 года я попала на «Ретрит в Арамашево» к Асе и Андрею.
+          Вообще, это был мой первый опыт ретрита, и я была скептически настроена.
+          Поехала, потому что позвала подруга.</p>
+          <p>Раз поехала, важно было придумать запрос: ради чего? Запрос был на реализацию,
+          конечно, но с первого дня я стала замечать знаки, которые говорили об отношениях,
+          о создании партнерских отношений. За плечами развод после 10 лет брака
+          и 2 года отношений с мужчиной, которые тоже закончились расставанием.</p>
+          <p>Короче, на построение новых отношений я не была настроена. Я гнала от себя это,
+          но потом сдалась и стала принимать пространство, людей вокруг, открыла своё сердце
+          и полюбила всё, что со мной происходит.</p>
+          <p>Это был какой-то потрясающий ретрит! Слёзы, смех, объятия, проработки.
+          Ася, Андрей — вы невероятные!</p>
+          <p>На ретрите мне приснился сон, в котором было два моих бывших мужчины в одном лице.
+          Я рассказала об этом Асе, и она посоветовала мне сделать список качеств, которые мне
+          в них нравятся, и дополнить теми, каким бы я хотела видеть своего будущего мужчину.
+          Для меня было важно, чтобы он так же, как и я, любил путешествовать и открывать этот
+          мир, был лёгким и инициативным.</p>
+          <p>Через 3 недели я знакомлюсь с мужчиной, и 6 февраля мы летим на Шри-Ланку.
+          Вот так легко, без уговоров, просто поедем, потому что он это любит и готов
+          разделить со мной <span class="heart">✨</span></p>
+          <p>Прошло 3 года после ретрита. За это время мы: побывали в 7 странах, 4 раза проехали
+          на машине путь из Владивостока до Екатеринбурга, купили две квартиры и прошли два
+          ремонта, прошли несколько кризисов, выросли ментально — и поженились <span class="heart">❤</span></p>
+          <p>Я в шоке! Хочу наблюдать, принимать всё, что происходит. Быть в лёгкости
+          и наслаждении.</p>
+          <p>Ася и Андрей, благодарю вас за этот опыт. За то, что тогда повели меня
+          в правильном направлении и показали мой истинный путь <span class="heart">❤❤❤</span></p>
+        </div>
+        <div class="review-tags">
+          <span class="tag">Ретрит в Арамашево</span>
+          <span class="tag">Первый опыт ретрита</span>
+          <span class="tag">Работа с запросом</span>
+          <span class="tag">3 года спустя</span>
+        </div>
+      </article>
+      </div>
+
+      <div class="review-side">
+        <div class="review-cta reveal d1">
+          <h3>Были у нас на практике?</h3>
+          <p>Поделитесь своей историей — она может стать тем самым знаком для кого-то,
+          кто сейчас сомневается сделать первый шаг.</p>
+          <a class="btn btn-gold btn-sm" href="https://t.me/shmuratiki?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%B5%D0%BB%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B8%D0%BC%20%D0%BE%D1%82%D0%B7%D1%8B%D0%B2%D0%BE%D0%BC%20%D0%BE%20%C2%AB%D0%A1%D0%B8%D0%BB%D0%B5%20%D0%A0%D0%BE%D0%B4%D0%B0%C2%BB" target="_blank" rel="noopener">
+            Поделиться историей
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="placeholder-card reveal d2">
+          <span class="ph-title">Здесь может быть ваш отзыв</span>
+          <span class="ph-line"></span>
+          <p>Раздел растёт вместе с нашей духовной семьёй. Присылайте свои истории —
+          самые тёплые мы будем публиковать здесь.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ======= STATS ======= -->
 <section class="section stats">
   <div class="wrap">
@@ -1201,6 +1386,7 @@
           <li><a href="#calendar">События декабря</a></li>
           <li><a href="#booking">Онлайн-запись</a></li>
           <li><a href="#guides">Проводники</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
           <li><a href="#channel">Канал</a></li>
         </ul>
       </div>
