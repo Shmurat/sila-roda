@@ -503,6 +503,65 @@
   @media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
   @media(max-width:560px){.footer-grid{grid-template-columns:1fr}}
 
+  /* ---------- courses ---------- */
+  .courses{background:var(--bg);border-top:1px solid var(--line-soft)}
+  .courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .course{
+    display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.8vw,30px);
+    border-radius:var(--radius);border:1px solid var(--line-soft);
+    background:linear-gradient(165deg,var(--panel) 0%, #14100c 100%);
+    transition:transform .3s ease, border-color .3s, box-shadow .3s;
+  }
+  .course:hover{transform:translateY(-5px);border-color:rgba(224,180,110,.32);box-shadow:var(--shadow)}
+  .course-emoji{
+    width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+    font-size:23px;
+    background:radial-gradient(circle at 35% 30%, rgba(224,180,110,.22), rgba(224,180,110,.05));
+    border:1px solid rgba(224,180,110,.3);
+  }
+  .course h3{font-size:20px;line-height:1.3}
+  .course .course-desc{font-size:13.5px;color:var(--muted);line-height:1.6;flex:1}
+  .course-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;padding-top:14px;border-top:1px solid var(--line-soft)}
+  .course-price{font-family:var(--font-display);font-size:18px;color:var(--gold-soft);white-space:nowrap}
+  .course-price small{display:block;font-family:var(--font-body);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+  .course .card-link{white-space:nowrap}
+  .courses-note{
+    margin-top:26px;padding:18px 22px;border-radius:14px;
+    background:rgba(26,20,15,.5);border:1px solid var(--line-soft);
+    font-size:12.5px;color:var(--muted-2);line-height:1.6;
+  }
+  .courses-note b{color:var(--gold-soft)}
+
+  /* ---------- places ---------- */
+  .places{background:linear-gradient(180deg,var(--bg-2) 0%, var(--bg) 100%);border-top:1px solid var(--line-soft)}
+  .places-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .place{
+    position:relative;overflow:hidden;border-radius:var(--radius);
+    border:1px solid var(--line-soft);background:var(--panel);
+    transition:transform .3s ease, border-color .3s, box-shadow .3s;
+  }
+  .place:hover{transform:translateY(-5px);border-color:rgba(224,180,110,.35);box-shadow:var(--shadow)}
+  .place-media{position:relative;aspect-ratio:16/10;overflow:hidden}
+  .place-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .place:hover .place-media img{transform:scale(1.05)}
+  .place-media::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, transparent 35%, rgba(22,17,13,.95) 100%);
+  }
+  .place-badge{
+    position:absolute;top:14px;left:14px;z-index:2;
+    font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;
+    color:var(--gold-soft);background:rgba(14,11,9,.72);border:1px solid rgba(224,180,110,.3);
+    padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px);
+  }
+  .place-body{padding:20px 24px 26px;display:flex;flex-direction:column;gap:10px}
+  .place-body h3{font-size:21px}
+  .place-body p{font-size:13.5px;color:var(--muted);line-height:1.62}
+  .place-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;padding-top:14px;border-top:1px solid var(--line-soft)}
+  .place-date{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);display:flex;align-items:center;gap:7px}
+  @media(max-width:1020px){.courses-grid,.places-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:680px){.courses-grid,.places-grid{grid-template-columns:1fr}}
+
   /* ---------- testimonials ---------- */
   .reviews{background:linear-gradient(180deg,var(--bg-2) 0%, var(--bg) 55%, var(--bg-2) 100%);border-top:1px solid var(--line-soft)}
   .reviews-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;align-items:start}
@@ -653,10 +712,10 @@
         <li><a href="#about">О проекте</a></li>
         <li><a href="#practices">Практики</a></li>
         <li><a href="#calendar">Декабрь</a></li>
+        <li><a href="#courses">Курсы</a></li>
         <li><a href="#booking">Запись</a></li>
         <li><a href="#guides">Проводники</a></li>
         <li><a href="#reviews">Отзывы</a></li>
-        <li><a href="#channel">Канал</a></li>
       </ul>
     </nav>
     <div class="nav-cta">
@@ -675,10 +734,12 @@
   <a href="#about">О проекте <small>01</small></a>
   <a href="#practices">Практики <small>02</small></a>
   <a href="#calendar">События декабря <small>03</small></a>
-  <a href="#booking">Онлайн-запись <small>04</small></a>
-  <a href="#guides">Проводники <small>05</small></a>
-  <a href="#reviews">Отзывы <small>06</small></a>
-  <a href="#channel">Канал <small>07</small></a>
+  <a href="#courses">Онлайн-курсы <small>04</small></a>
+  <a href="#places">Места Силы <small>05</small></a>
+  <a href="#booking">Онлайн-запись <small>06</small></a>
+  <a href="#guides">Проводники <small>07</small></a>
+  <a href="#reviews">Отзывы <small>08</small></a>
+  <a href="#channel">Канал <small>09</small></a>
   <a class="btn btn-gold" href="https://t.me/SilaRodaSila" target="_blank" rel="noopener">Присоединиться к каналу</a>
 </nav>
 
@@ -1038,6 +1099,13 @@
                 <option>Игра Лила · 7777 ₽</option>
                 <option>Ретрит на месте силы · Арамашево</option>
                 <option>Таро / разбор по дате рождения · 3000 ₽</option>
+                <option>Онлайн-курс «Таро: глубокое погружение» · 15 000 ₽</option>
+                <option>Онлайн-курс «Скандинавские руны» · 15 000 ₽</option>
+                <option>Марафон «Нейрографика желаний»</option>
+                <option>Марафон «Квантовый скачок» · 2222 ₽</option>
+                <option>Марафон «Пробуждение Богини»</option>
+                <option>Ретрит на место силы · Аркаим</option>
+                <option>Ретрит на место силы · Сикияз-Тамак</option>
                 <option>Другое — уточню в сообщении</option>
               </select>
             </div>
@@ -1154,6 +1222,194 @@
         </div>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ======= COURSES ======= -->
+<section class="section courses" id="courses">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker reveal">Онлайн-курсы</span>
+      <h2 class="h2 reveal d1">Учитесь у проводников,<br>не выходя из дома</h2>
+      <p class="lede reveal d2">Авторские программы Андрея и Аси — групповые онлайн-погружения с поддержкой,
+      записями встреч и закрытым чатом. Даже если не успеваете на встречу — посмотрите в записи.</p>
+    </div>
+
+    <div class="courses-grid">
+      <article class="course reveal">
+        <span class="course-emoji">🔮</span>
+        <h3>Таро: глубокое погружение</h3>
+        <p class="course-desc">10 недель системного погружения в карты без «воды»: значения арканов,
+        проникновение в суть каждого символа, чтение посланий без шаблонов. Путь к мощной интуиции
+        и практическому инструменту для жизни.</p>
+        <div class="course-meta">
+          <div class="course-price">15 000 ₽<small>10 недель · онлайн</small></div>
+          <a class="card-link" href="https://t.me/SilaRodaSila?q=%23%D0%A2%D0%B0%D1%80%D0%BE" target="_blank" rel="noopener">О курсе
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="course reveal d1">
+        <span class="course-emoji">ᚱ</span>
+        <h3>Скандинавские руны</h3>
+        <p class="course-desc">Создание рун, мантика, сила и магия. Глубокое погружение в 25 рун, сонастройка,
+        правильная формулировка вопросов и расклады. Авторский курс, созданный через личное
+        проживание более 5 лет.</p>
+        <div class="course-meta">
+          <div class="course-price">15 000 ₽<small>Футарк · онлайн</small></div>
+          <a class="card-link" href="https://t.me/SilaRodaSila?q=%D1%80%D1%83%D0%BD%D1%8B" target="_blank" rel="noopener">О курсе
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="course reveal d2">
+        <span class="course-emoji">🎨</span>
+        <h3>Нейрографика желаний</h3>
+        <p class="course-desc">Онлайн-марафон «Мандала желаний»: 5 недель, каждую неделю — новый рисунок,
+        который мягко и экологично запускает исполнение задуманного. Старт в новолуние.
+        Ведёт Ася Шмуратко.</p>
+        <div class="course-meta">
+          <div class="course-price">5 недель<small>старт в новолуние</small></div>
+          <a class="card-link" href="https://t.me/SilaRodaSila?q=%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0" target="_blank" rel="noopener">О марафоне
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="course reveal">
+        <span class="course-emoji">⚡️</span>
+        <h3>Марафон «Квантовый скачок»</h3>
+        <p class="course-desc">21 день в общем поле трансформации. Новолуние открывает дверь в новую жизнь,
+        а вы проходите марафон и выходите на новый уровень реальности. Его проходят по несколько раз —
+        каждый раз новый результат.</p>
+        <div class="course-meta">
+          <div class="course-price">2222 ₽<small>21 день</small></div>
+          <a class="card-link" href="https://t.me/SilaRodaSila?q=%D0%9A%D0%B2%D0%B0%D0%BD%D1%82%D0%BE%D0%B2%D1%8B%D0%B9" target="_blank" rel="noopener">О марафоне
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="course reveal d1">
+        <span class="course-emoji">👑</span>
+        <h3>Марафон «Пробуждение Богини»</h3>
+        <p class="course-desc">Для женщин, которым важно понять свои роли в разных сферах жизни, научиться
+        управлять состоянием и раскрыть женственность. 7 женских архетипов-богинь,
+        ваша главная богиня и неактивные роли.</p>
+        <div class="course-meta">
+          <div class="course-price">7 архетипов<small>для женщин · онлайн</small></div>
+          <a class="card-link" href="https://t.me/SilaRodaSila?q=%D0%91%D0%BE%D0%B3%D0%B8%D0%BD%D0%B8" target="_blank" rel="noopener">О марафоне
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="course reveal d2" style="justify-content:center;align-items:flex-start;background:radial-gradient(120% 120% at 100% 0%, rgba(122,38,32,.18), transparent 60%), rgba(26,20,15,.5)">
+        <h3 style="font-size:22px">Не знаете, с чего начать?</h3>
+        <p class="course-desc">Напишите Асе — она подскажет, какая программа подойдёт под ваш запрос
+        и где сейчас ближайший старт. Бережно, без давления.</p>
+        <a class="btn btn-gold btn-sm" style="margin-top:4px" href="https://t.me/shmuratiki" target="_blank" rel="noopener">
+          Спросить Асю
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
+    </div>
+
+    <div class="courses-note reveal">
+      <b>Как проходит обучение:</b> живые онлайн-встречи в Zoom + записи, закрытый чат курса
+      и ежедневное общение с наставниками. Стоимость и даты стартов уточняйте у Аси
+      <a href="https://t.me/shmuratiki" target="_blank" rel="noopener" style="color:var(--gold-soft);text-decoration:underline">@shmuratiki</a> —
+      цены и расписание обновляются каждый сезон.
+    </div>
+  </div>
+</section>
+
+<!-- ======= PLACES ======= -->
+<section class="section places" id="places">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker reveal">Путешествия</span>
+      <h2 class="h2 reveal d1">По местам Силы</h2>
+      <p class="lede reveal d2">Урал хранит места, где энергия земли ощущается особенно ярко.
+      Мы проводим туда авторские ретриты — не как туристы, а как со-творцы: с практиками,
+      ритуалами и бережным сопровождением.</p>
+    </div>
+
+    <div class="places-grid">
+      <article class="place reveal">
+        <div class="place-media">
+          <span class="place-badge">Летнее солнцестояние</span>
+          <img src="__ARKAIM__" alt="Аркаим — древний город-колесо в степи на закате">
+        </div>
+        <div class="place-body">
+          <h3>Аркаим</h3>
+          <p>Город-колесо, где время замирает, а Небо встречается с Землёй. Место, куда едут
+          шаманы и практики, чтобы говорить с духами. Здесь в солнцестояние открывается
+          «коридор» к своему истинному «Я».</p>
+          <div class="place-meta">
+            <span class="place-date">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              19–21 июня · группа 16 чел.
+            </span>
+            <a class="card-link" href="https://t.me/SilaRodaSila?q=%D0%90%D1%80%D0%BA%D0%B0%D0%B8%D0%BC" target="_blank" rel="noopener">Подробнее
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="place reveal d1">
+        <div class="place-media">
+          <span class="place-badge">Вальпургиева ночь</span>
+          <img src="__SIKIYAZ__" alt="Сикияз-Тамак — скальный массив с пещерами у реки">
+        </div>
+        <div class="place-body">
+          <h3>Сикияз-Тамак</h3>
+          <p>Колоссальный скальный массив с пещерами в Саткинском районе — «портал, где каждый
+          камень помнит историю». Ритуалы освобождения, гора Перерождения, банные практики
+          и работа с бубнами.</p>
+          <div class="place-meta">
+            <span class="place-date">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              4 дня · группа 15 чел.
+            </span>
+            <a class="card-link" href="https://t.me/SilaRodaSila?q=%D0%A1%D0%B8%D0%BA%D0%B8%D1%8F%D0%B7" target="_blank" rel="noopener">Подробнее
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="place reveal d2">
+        <div class="place-media">
+          <span class="place-badge">Мягкая энергия</span>
+          <img src="__ARAMASHEVO__" alt="Арамашево — уральская деревня на реке, костёр на холме">
+        </div>
+        <div class="place-body">
+          <h3>Арамашево</h3>
+          <p>Одно из любимых мест Шмуратиков — деревня в часе от Екатеринбурга с очень мягкой
+          трансформационной энергией. Эко-дача на реке: весенние и осенние равноденствия,
+          банные и родовые практики.</p>
+          <div class="place-meta">
+            <span class="place-date">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              1,5 часа от Екб · ретриты
+            </span>
+            <a class="card-link" href="https://t.me/SilaRodaSila?q=%D0%90%D1%80%D0%B0%D0%BC%D0%B0%D1%88%D0%B5%D0%B2%D0%BE" target="_blank" rel="noopener">Подробнее
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p class="events-note reveal" style="margin-top:26px">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+      Ближайшие даты и свободные места уточняйте у Аси @shmuratiki. Бронь фиксируется предоплатой,
+      группы всегда небольшие — от 15 до 16 человек.
+    </p>
   </div>
 </section>
 
@@ -1539,6 +1795,8 @@
           <li><a href="#about">О проекте</a></li>
           <li><a href="#practices">Практики</a></li>
           <li><a href="#calendar">События декабря</a></li>
+          <li><a href="#courses">Онлайн-курсы</a></li>
+          <li><a href="#places">Места Силы</a></li>
           <li><a href="#booking">Онлайн-запись</a></li>
           <li><a href="#guides">Проводники</a></li>
           <li><a href="#reviews">Отзывы</a></li>
