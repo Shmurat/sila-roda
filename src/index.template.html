@@ -915,7 +915,7 @@
 
     <div class="guides-grid">
       <article class="guide reveal">
-        <div class="guide-ava">А</div>
+        <div class="guide-ava photo" title="Нажмите, чтобы сменить фото"><img src="__ANDREY1__" alt="Андрей Шмуратко" class="active"><img src="__ANDREY2__" alt="Андрей Шмуратко"><img src="__ANDREY3__" alt="Андрей Шмуратко"><img src="__ANDREY4__" alt="Андрей Шмуратко"></div>
         <div>
           <h3>Андрей Шмуратко</h3>
           <div class="role">Колдун в русской традиции · Таро · Руны</div>
@@ -929,7 +929,7 @@
         </div>
       </article>
       <article class="guide reveal d1">
-        <div class="guide-ava photo" id="asyaAva" title="Нажмите, чтобы сменить фото"><img src="__ASYA__" alt="Ася Шмуратко" class="active"></div>
+        <div class="guide-ava photo" title="Нажмите, чтобы сменить фото"><img src="__ASYA__" alt="Ася Шмуратко" class="active"><img src="__ASYA2__" alt="Ася Шмуратко"><img src="__ASYA3__" alt="Ася Шмуратко"></div>
         <div>
           <h3>Ася Шмуратко</h3>
           <div class="role">Берегиня · нейрографика · Таро · руны</div>
@@ -2236,38 +2236,24 @@
     });
   });
 
-  /* ===== Ротация фото в аватаре Аси ===== */
+  /* ===== Ротация фото в аватарах проводников ===== */
   (function(){
-    var ava = document.getElementById('asyaAva');
-    if (!ava) return;
-    var imgs = ['__ASYA__','__ASYA2__','__ASYA3__'];
-    var idx = 0, timer = null;
-    var layers = [ava.querySelector('img'), document.createElement('img')];
-    layers[1].alt = 'Ася Шмуратко';
-    ava.appendChild(layers[1]);
-    var front = 0;
-
-    function show(next){
-      idx = (next + imgs.length) % imgs.length;
-      var back = 1 - front;
-      layers[back].src = imgs[idx];
-      layers[back].classList.add('active');
-      layers[front].classList.remove('active');
-      front = back;
-    }
-    function start(){
-      stop();
-      if (imgs.length < 2) return;
-      timer = setInterval(function(){ show(idx + 1); }, 5000);
-    }
-    function stop(){ if (timer){ clearInterval(timer); timer = null; } }
-
-    if (imgs.length > 1){
+    document.querySelectorAll('.guide-ava.photo').forEach(function(ava){
+      var layers = Array.prototype.slice.call(ava.querySelectorAll('img'));
+      if (layers.length < 2) return;
+      var idx = 0, timer = null;
+      function show(n){
+        layers[idx].classList.remove('active');
+        idx = (n + layers.length) % layers.length;
+        layers[idx].classList.add('active');
+      }
+      function stop(){ if (timer){ clearInterval(timer); timer = null; } }
+      function start(){ stop(); timer = setInterval(function(){ show(idx + 1); }, 5000); }
       ava.addEventListener('click', function(){ show(idx + 1); start(); });
       ava.addEventListener('mouseenter', stop);
       ava.addEventListener('mouseleave', start);
       start();
-    }
+    });
   })();
 
   /* ===== «Показать ещё» в отзывах ===== */
