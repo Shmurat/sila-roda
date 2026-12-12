@@ -427,6 +427,8 @@
     border:1px solid var(--line-soft);transition:border-color .3s, transform .3s;
   }
   .guide:hover{border-color:rgba(224,180,110,.3);transform:translateY(-4px)}
+  .guide-ava.photo{overflow:hidden;background:none;padding:0;box-shadow:0 0 0 6px rgba(224,180,110,.08), 0 0 0 7px rgba(224,180,110,.25)}
+  .guide-ava.photo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
   .guide-ava{
     width:84px;height:84px;border-radius:50%;flex:none;
     display:grid;place-items:center;
@@ -910,7 +912,7 @@
         <div class="guide-ava">А</div>
         <div>
           <h3>Андрей Шмуратко</h3>
-          <div class="role">Колдун · Таро · Руны · места силы</div>
+          <div class="role">Колдун в русской традиции · Таро · Руны</div>
           <p>Практик в русских колдовских традициях и проводник в местах силы. Мастер Таро и Рун (Футарк),
           энергопрактик, мастер звуковой терапии и толкователь снов. Магическая баня, работа с бубном
           и защита поля.</p>
@@ -921,7 +923,7 @@
         </div>
       </article>
       <article class="guide reveal d1">
-        <div class="guide-ava">А</div>
+        <div class="guide-ava photo"><img src="__ASYA__" alt="Ася Шмуратко"></div>
         <div>
           <h3>Ася Шмуратко</h3>
           <div class="role">Берегиня · нейрографика · Таро · руны</div>
