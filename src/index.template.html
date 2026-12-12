@@ -566,6 +566,9 @@
   .reviews{background:linear-gradient(180deg,var(--bg-2) 0%, var(--bg) 55%, var(--bg-2) 100%);border-top:1px solid var(--line-soft)}
   .reviews-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;align-items:start}
   .review-list{display:flex;flex-direction:column;gap:22px}
+  .reviews-more{display:flex;justify-content:center;padding-top:8px}
+  .reviews-more .btn{min-width:260px}
+  .review-hidden{display:none!important}
   .review-main{
     position:relative;border:1px solid var(--line-soft);border-radius:var(--radius);
     background:linear-gradient(165deg,var(--panel) 0%, #14100c 100%);
@@ -1424,7 +1427,7 @@
     </div>
 
     <div class="reviews-grid">
-      <div class="review-list">
+      <div class="review-list" id="reviewsList">
       <article class="review-main reveal">
         <div class="review-head">
           <div class="review-avatar"><img src="__RISHA__" alt="Риша Кашапова"></div>
@@ -1755,6 +1758,13 @@
           <span class="tag">Мастер-классы</span>
         </div>
       </article>
+
+      <div class="reviews-more" id="reviewsMore" hidden>
+        <button class="btn btn-ghost" id="reviewsToggle" type="button" aria-expanded="false" aria-controls="reviewsList">
+          Показать ещё отзывы
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </button>
+      </div>
       </div>
 
       <div class="review-side">
@@ -2017,6 +2027,51 @@
       }, 550);
     });
   });
+
+  /* ===== «Показать ещё» в отзывах ===== */
+  (function(){
+    var list = document.getElementById('reviewsList');
+    var wrap = document.getElementById('reviewsMore');
+    var btn = document.getElementById('reviewsToggle');
+    if (!list || !wrap || !btn) return;
+    var LIMIT = 3;
+    var cards = Array.prototype.slice.call(list.querySelectorAll(':scope > article'));
+    if (cards.length <= LIMIT) return;
+
+    function plural(n, one, few, many){
+      var m10 = n % 10, m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return one;
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+      return many;
+    }
+    function label(expanded){
+      var rest = cards.length - LIMIT;
+      return expanded
+        ? 'Свернуть отзывы'
+        : 'Показать ещё ' + rest + ' ' + plural(rest, 'отзыв', 'отзыва', 'отзывов');
+    }
+
+    cards.forEach(function(card, i){ if (i >= LIMIT) card.classList.add('review-hidden'); });
+    wrap.hidden = false;
+
+    var expanded = false;
+    btn.addEventListener('click', function(){
+      expanded = !expanded;
+      cards.forEach(function(card, i){
+        if (i < LIMIT) return;
+        card.classList.toggle('review-hidden', !expanded);
+        if (expanded) card.classList.add('visible');
+      });
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      btn.querySelector('svg').style.transform = expanded ? 'rotate(180deg)' : '';
+      btn.firstChild.textContent = label(expanded);
+      if (!expanded){
+        var top = document.getElementById('reviews').getBoundingClientRect().top + window.scrollY - 90;
+        window.scrollTo({top: top, behavior: 'smooth'});
+      }
+    });
+    btn.firstChild.textContent = label(false);
+  })();
 
   /* booking form */
   var bkForm = document.getElementById('bookingForm');
